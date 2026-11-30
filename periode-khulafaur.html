@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Khulafaur Rasyidin | Sirah Nabawiyah</title>
+  <meta name="description" content="Materi interaktif periode Khulafaur Rasyidin dalam Sirah Nabawiyah, dengan kuis dan daftar sumber." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Source Sans 3', system-ui, sans-serif; background: #f7f3ea; color: #1f2a24; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: Lora, Georgia, serif; line-height: 1.25; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 9; background: rgba(247,243,234,.96); border-bottom: 1px solid #e3dccb; padding-top: env(safe-area-inset-top, 0px); }
+    .brand { font-family: Lora, serif; font-weight: 700; color: #1d5c47; margin: 12px 0 6px; }
+    .track { height: 4px; background: #e3dccb; border-radius: 2px; }
+    #bar { height: 4px; width: 0; background: #d4a24c; border-radius: 2px; transition: width .4s; }
+    nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 12px; }
+    nav button { flex: 0 0 auto; border: 1px solid #cfc6b0; background: #fff; border-radius: 999px; padding: 6px 14px; font: 600 .9rem 'Source Sans 3', sans-serif; color: inherit; cursor: pointer; }
+    nav button.on { background: #1d5c47; border-color: #1d5c47; color: #fff; }
+    .page { display: none; padding: 28px 0 40px; }
+    .page.on { display: block; animation: fade .5s ease; }
+    .grid { display: grid; gap: 28px; }
+    @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1.25fr; align-items: center; } }
+    figure { margin: 0; background: #fffdf7; border-radius: 16px; padding: 14px; box-shadow: 0 18px 40px -22px rgba(13,27,23,.4); }
+    figure svg { width: 100%; display: block; border-radius: 10px; }
+    figcaption { text-align: center; font-size: .9rem; color: rgba(31,42,36,.7); margin-top: 8px; }
+    .date { color: #8a6212; font-weight: 600; margin: 0 0 10px; }
+    .text p { font-size: 1.08rem; margin: 0 0 14px; }
+    .points { background: #eef4ef; border-left: 4px solid #d4a24c; border-radius: 8px; padding: 14px 18px; }
+    .acad { background: #fffdf7; border: 1px solid #e3dccb; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+    .acad p { font-family: Lora, Georgia, serif; font-size: 1.02rem; }
+    .label { font-weight: 700; font-size: .95rem; color: #8a6212; margin: 20px 0 8px; }
+    figure { position: relative; }
+    figure svg { filter: url(#grain); transition: filter .6s ease; }
+    figure::after { content: ''; position: absolute; inset: 14px; border-radius: 10px; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(13,27,23,.35)); }
+    figure.night svg { filter: url(#grain) brightness(.6) saturate(1.15) hue-rotate(-8deg); }
+    .tg { position: absolute; top: 22px; left: 22px; z-index: 2; border: 0; border-radius: 999px; padding: 5px 12px; background: rgba(13,27,23,.75); color: #fff; font: 600 .8rem 'Source Sans 3', sans-serif; cursor: pointer; }
+    .hs { position: absolute; z-index: 2; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid #fff; border-radius: 50%; background: #d4a24c; color: #0d1b17; font: 700 1rem/1 sans-serif; cursor: pointer; padding: 0; animation: pulse 2s infinite; }
+    .hs .tip { display: none; position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); width: 210px; background: #0d1b17; color: #fff; font: 400 .9rem/1.4 'Source Sans 3', sans-serif; padding: 9px 11px; border-radius: 8px; text-align: left; }
+    .hs:hover .tip, .hs:focus .tip, .hs.open .tip { display: block; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(212,162,76,.6); } 70% { box-shadow: 0 0 0 12px rgba(212,162,76,0); } 100% { box-shadow: 0 0 0 0 rgba(212,162,76,0); } }
+    .points h3 { margin: 0 0 6px; font-size: 1.05rem; color: #1d5c47; }
+    .points ul { margin: 0; padding-left: 20px; }
+    .controls { position: sticky; bottom: 0; background: #f7f3ea; border-top: 1px solid #e3dccb; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .controls .row { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn { border: 1px solid #1d5c47; background: #1d5c47; color: #fff; border-radius: 8px; padding: 9px 16px; font: 600 1rem 'Source Sans 3', sans-serif; cursor: pointer; }
+    .btn.ghost { background: #fff; color: #1d5c47; }
+    .btn:disabled { opacity: .35; cursor: default; }
+    #pos { font-weight: 600; }
+    .q { background: #fff; border: 1px solid #e3dccb; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .q p.lead { margin: 0 0 8px; font-weight: 600; }
+    .opt { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 14px; border: 1px solid #cfc6b0; border-radius: 8px; background: #fff; font: inherit; color: inherit; cursor: pointer; }
+    .opt:not(:disabled):hover { border-color: #1d5c47; }
+    .opt.ok { background: #1d5c47; border-color: #1d5c47; color: #fff; }
+    .opt.bad { background: #9b3b2b; border-color: #9b3b2b; color: #fff; }
+    .fb { min-height: 1.5em; font-weight: 600; margin: 8px 0 0; }
+    .fb.good { color: #1d5c47; } .fb.bad { color: #9b3b2b; }
+    .score { font-size: 1.15rem; font-weight: 700; margin: 18px 0 10px; }
+    .sources li { margin-bottom: 8px; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .twinkle { animation: tw 3s ease-in-out infinite; }
+    @keyframes tw { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+    .flicker { transform-box: fill-box; transform-origin: center; animation: fl 2.6s ease-in-out infinite; }
+    @keyframes fl { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .drift { animation: dr 12s ease-in-out infinite alternate; }
+    @keyframes dr { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0d2"/><stop offset="1" stop-color="#f6eed9"/></linearGradient>
+      <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20453a"/><stop offset="1" stop-color="#0d1b17"/></linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d17f"/><stop offset="1" stop-color="#b7862b"/></linearGradient>
+      <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9a78"/><stop offset="1" stop-color="#1d5c47"/></linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e7cc"/><stop offset="1" stop-color="#d6bd8c"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#f3d17f" stop-opacity=".7"/><stop offset="1" stop-color="#f3d17f" stop-opacity="0"/></radialGradient>
+      <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/><feColorMatrix in="noise" type="saturate" values="0" result="mono"/><feComposite in="SourceGraphic" in2="mono" operator="arithmetic" k1="0" k2="0.88" k3="0.12" k4="0"/></filter>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="wrap">
+      <p class="brand">Khulafaur Rasyidin · Sejarah Islam</p>
+      <div class="track"><div id="bar"></div></div>
+      <nav aria-label="Daftar halaman">
+        <button class="on" type="button">1. Abu Bakar dan Riddah</button>
+        <button type="button">2. Perluasan Masa Umar</button>
+        <button type="button">3. Mushaf Utsman</button>
+        <button type="button">4. Konflik Masa Ali</button>
+        <button type="button">5. Warisan Khulafaur Rasyidin</button>
+        <button type="button">Soal HOTS dan Sumber</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Halaman p1 -->
+    <section class="page on" id="p1">
+      <div class="grid">
+        <figure>
+          <svg viewBox="0 0 240 180" role="img" aria-label="Pedang bersilang dan lembaran Al-Qur’an">
+            <rect width="240" height="180" fill="url(#day)"/>
+            <circle cx="200" cy="36" r="11" fill="url(#gold)" class="flicker"/>
+            <rect y="130" width="240" height="50" fill="url(#sand)"/>
+            <path d="M76 124 L150 56" stroke="#1f2a24" stroke-width="4"/>
+            <path d="M164 124 L90 56" stroke="#1f2a24" stroke-width="4"/>
+            <rect x="98" y="118" width="44" height="32" rx="3" fill="#fffdf6" stroke="#1d5c47" stroke-width="2"/>
+            <path d="M106 128 H134 M106 136 H134 M106 144 H126" stroke="#1d5c47" stroke-width="2"/>
+          </svg>
+          <button class="tg" type="button" onclick="this.closest('figure').classList.toggle('night')">Siang / Malam</button>
+          <button class="hs" type="button" style="left:50%;top:50%" onclick="this.classList.toggle('open')">+<span class="tip">Pedang: simbol Perang Riddah melawan kelompok yang menolak zakat.</span></button>
+          <button class="hs" type="button" style="left:50%;top:74%" onclick="this.classList.toggle('open')">+<span class="tip">Lembaran Al-Qur’an: awal pengumpulan Al-Qur’an pada masa Abu Bakar.</span></button>
+          <figcaption>Pedang dan lembaran Al-Qur’an (ilustrasi sederhana)</figcaption>
+        </figure>
+        <div class="text">
+          <p class="date">632–634 M</p>
+          <h2>Abu Bakar dan Perang Riddah</h2>
+          <div class="acad"><p>Setelah wafatnya Nabi, kepemimpinan umat diputuskan melalui musyawarah di Saqifah Bani Sa’idah. Abu Bakar Ash-Shiddiq dibai’at sebagai khalifah pertama. Dalam kajian sejarah, peristiwa ini sering dibaca sebagai tradisi pemilihan pemimpin melalui konsensus, meskipun terdapat perbedaan pandangan di kalangan sahabat.</p><p>Masa Abu Bakar ditandai Perang Riddah, yaitu upaya memulihkan otoritas politik dan keagamaan terhadap kelompok yang menolak membayar zakat atau keluar dari Islam. Riwayat juga mencatat inisiatif pengumpulan Al-Qur’an dalam bentuk lembaran.</p></div>
+          <p>Ketika Nabi wafat, para sahabat berkumpul untuk memilih pemimpin. Abu Bakar dipilih karena dekat dengan Nabi dan dipercaya. Setelah itu, beberapa suku menolak membayar zakat dan ada yang kembali pada kepercayaan lama. Abu Bakar menghadapi mereka dalam Perang Riddah. Ia juga memerintahkan agar Al-Qur’an dikumpulkan, karena banyak penghafal gugur dalam peperangan.</p>
+          <div class="points">
+            <h3>Poin penting</h3>
+            <ul><li>Abu Bakar menjadi khalifah pertama setelah Nabi wafat.</li><li>Perang Riddah memulihkan kesatuan umat.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman p2 -->
+    <section class="page" id="p2">
+      <div class="grid">
+        <figure>
+          <svg viewBox="0 0 240 180" role="img" aria-label="Bendera dan kalender">
+            <rect width="240" height="180" fill="url(#day)"/>
+            <circle cx="200" cy="36" r="11" fill="url(#gold)" class="flicker"/>
+            <rect y="130" width="240" height="50" fill="url(#sand)"/>
+            <rect x="60" y="40" width="3" height="92" fill="#1f2a24"/>
+            <rect x="63" y="40" width="50" height="30" fill="url(#green)"/>
+            <circle cx="88" cy="55" r="7" fill="url(#gold)"/>
+            <rect x="140" y="60" width="70" height="60" rx="4" fill="#fffdf6" stroke="#8a6212" stroke-width="2"/>
+            <rect x="140" y="60" width="70" height="14" fill="#1d5c47"/>
+            <path d="M150 88 H200 M150 100 H200 M150 112 H190" stroke="#8a6212" stroke-width="1.5"/>
+          </svg>
+          <button class="tg" type="button" onclick="this.closest('figure').classList.toggle('night')">Siang / Malam</button>
+          <button class="hs" type="button" style="left:37%;top:31%" onclick="this.classList.toggle('open')">+<span class="tip">Bendera: perluasan wilayah hingga Syam, Irak, dan Mesir.</span></button>
+          <button class="hs" type="button" style="left:73%;top:50%" onclick="this.classList.toggle('open')">+<span class="tip">Kalender Hijriah: penanda waktu yang ditetapkan pada masa Umar.</span></button>
+          <figcaption>Bendera dan kalender Hijriah (ilustrasi sederhana)</figcaption>
+        </figure>
+        <div class="text">
+          <p class="date">634–644 M</p>
+          <h2>Perluasan Wilayah pada Masa Umar</h2>
+          <div class="acad"><p>Masa Umar bin Khattab ditandai perluasan wilayah yang cepat ke Syam, Irak, dan Mesir, termasuk Pertempuran Yarmuk dan Qadisiyah pada tahun 636 M. Kajian sejarah menilai perluasan ini didukung oleh administrasi yang lebih tertata, termasuk pencatatan keuangan dan pengaturan wilayah.</p><p>Umar juga menetapkan kalender Hijriah sebagai sistem penanggalan resmi, dengan titik awal hijrah Nabi ke Madinah pada tahun 622 M.</p></div>
+          <p>Pada masa Umar, pasukan Muslim menguasai banyak wilayah yang sebelumnya dikuasai Romawi dan Persia. Pemerintahan dibuat lebih tertib, misalnya dengan pencatatan dan pengaturan pajak. Umar juga menetapkan tahun hijrah sebagai penanggalan resmi, sehingga setiap peristiwa bisa diurutkan dengan jelas. Umar wafat setelah ditikam pada tahun 644 M.</p>
+          <div class="points">
+            <h3>Poin penting</h3>
+            <ul><li>Perluasan wilayah mencapai Syam, Irak, dan Mesir.</li><li>Kalender Hijriah ditetapkan pada masa Umar.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman p3 -->
+    <section class="page" id="p3">
+      <div class="grid">
+        <figure>
+          <svg viewBox="0 0 240 180" role="img" aria-label="Mushaf terbuka dengan penutup hijau">
+            <rect width="240" height="180" fill="url(#day)"/>
+            <circle cx="120" cy="44" r="10" fill="url(#gold)" class="flicker"/>
+            <rect y="132" width="240" height="48" fill="url(#sand)"/>
+            <path d="M30 70 Q75 52 120 70 Q165 52 210 70 L210 130 Q165 112 120 130 Q75 112 30 130 Z" fill="#1d5c47"/>
+            <path d="M36 68 Q75 54 118 68 L118 126 Q75 112 36 126 Z" fill="#fffdf6"/>
+            <path d="M204 68 Q165 54 122 68 L122 126 Q165 112 204 126 Z" fill="#fffdf6"/>
+            <path d="M46 88 H100 M46 100 H100 M46 112 H100 M140 88 H194 M140 100 H194 M140 112 H194" stroke="#3f9a78" stroke-width="2.5"/>
+          </svg>
+          <button class="tg" type="button" onclick="this.closest('figure').classList.toggle('night')">Siang / Malam</button>
+          <button class="hs" type="button" style="left:50%;top:56%" onclick="this.classList.toggle('open')">+<span class="tip">Mushaf standar: satu rujukan bacaan bagi seluruh umat.</span></button>
+          <button class="hs" type="button" style="left:50%;top:24%" onclick="this.classList.toggle('open')">+<span class="tip">Penanda cahaya: simbol kehormatan terhadap Al-Qur’an.</span></button>
+          <figcaption>Mushaf dengan penutup hijau (ilustrasi sederhana)</figcaption>
+        </figure>
+        <div class="text">
+          <p class="date">644–656 M</p>
+          <h2>Mushaf Standar pada Masa Utsman</h2>
+          <div class="acad"><p>Utsman bin Affan menugaskan penyusunan satu mushaf standar berdasarkan naskah yang dikumpulkan pada masa Abu Bakar. Riwayat ‘ulumul Qur’an mencatat bahwa langkah ini dilakukan karena perbedaan bacaan yang muncul di berbagai wilayah. Mushaf standar kemudian disalin dan dikirim ke pusat-pusat penting.</p><p>Pada masa yang sama, ekspansi berlanjut ke Persia dan Afrika Utara, tetapi muncul ketegangan politik yang akhirnya berujung pada pembunuhan Utsman pada tahun 656 M.</p></div>
+          <p>Umat Islam sudah tersebar luas, dan bacaan Al-Qur’an mulai berbeda di tiap daerah. Untuk menyatukannya, Utsman meminta Zaid bin Tsabit dan beberapa sahabat menyusun satu mushaf standar. Salinannya dikirim ke berbagai kota besar. Setelah itu, pemerintahan Utsman mendapat kritik karena dianggap terlalu mengutamakan kerabat dalam jabatan. Ketegangan ini berujung pada pembunuhan Utsman.</p>
+          <div class="points">
+            <h3>Poin penting</h3>
+            <ul><li>Utsman menetapkan mushaf standar.</li><li>Ketegangan politik muncul pada akhir pemerintahannya.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman p4 -->
+    <section class="page" id="p4">
+      <div class="grid">
+        <figure>
+          <svg viewBox="0 0 240 180" role="img" aria-label="Pedang bersilang dengan dua bendera">
+            <rect width="240" height="180" fill="url(#day)"/>
+            <circle cx="120" cy="36" r="10" fill="url(#gold)" class="flicker"/>
+            <rect y="132" width="240" height="48" fill="url(#sand)"/>
+            <rect x="30" y="50" width="2" height="82" fill="#1f2a24"/><path d="M32 50 L60 60 L32 70 Z" fill="#9b3b2b"/>
+            <rect x="208" y="50" width="2" height="82" fill="#1f2a24"/><path d="M210 50 L238 60 L210 70 Z" fill="#1d5c47"/>
+            <path d="M100 130 L150 60" stroke="#1f2a24" stroke-width="4"/>
+            <path d="M140 130 L90 60" stroke="#1f2a24" stroke-width="4"/>
+          </svg>
+          <button class="tg" type="button" onclick="this.closest('figure').classList.toggle('night')">Siang / Malam</button>
+          <button class="hs" type="button" style="left:50%;top:53%" onclick="this.classList.toggle('open')">+<span class="tip">Konflik internal: pertempuran antara sesama Muslim pada masa Ali.</span></button>
+          <button class="hs" type="button" style="left:13%;top:33%" onclick="this.classList.toggle('open')">+<span class="tip">Bendera berbeda: menunjukkan perbedaan kelompok dan pandangan politik.</span></button>
+          <figcaption>Pedang bersilang dan dua bendera (ilustrasi sederhana)</figcaption>
+        </figure>
+        <div class="text">
+          <p class="date">656–661 M</p>
+          <h2>Konflik dan Perpecahan pada Masa Ali</h2>
+          <div class="acad"><p>Masa Ali bin Abi Thalib diwarnai konflik internal, termasuk Perang Jamal (656 M) dan Perang Shiffin (657 M). Peristiwa tahkim setelah Shiffin menjadi titik perbedaan pandangan politik yang kelak berkembang menjadi kelompok-kelompok dalam sejarah Islam, termasuk Khawarij.</p><p>Kajian sejarah menekankan bahwa konflik ini bersifat politik, meskipun riwayatnya kemudian sering dibaca dalam kerangka teologis. Karena itu, pembacaan yang hati-hati terhadap sumber menjadi penting.</p></div>
+          <p>Setelah Utsman wafat, Ali dibai’at sebagai khalifah. Namun, sebagian sahabat menuntut penyelesaian pembunuhan Utsman. Terjadi Perang Jamal, lalu Perang Shiffin melawan pasukan Muawiyah. Dalam Shiffin, kedua pihak sepakat berunding. Perundingan itu membuat sebagian pasukan Ali keluar dan membentuk kelompok sendiri. Ali wafat pada tahun 661 M di Kufah, ibu kota pemerintahannya.</p>
+          <div class="points">
+            <h3>Poin penting</h3>
+            <ul><li>Perang Jamal (656 M) dan Shiffin (657 M) terjadi pada masa Ali.</li><li>Ali wafat di Kufah pada tahun 661 M.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman p5 -->
+    <section class="page" id="p5">
+      <div class="grid">
+        <figure>
+          <svg viewBox="0 0 240 180" role="img" aria-label="Timbangan dan jalan menuju Damaskus">
+            <rect width="240" height="180" fill="url(#night)"/>
+            <circle cx="200" cy="36" r="10" fill="url(#glow)" class="flicker"/>
+            <circle cx="50" cy="24" r="1.5" fill="#fff" class="twinkle"/><circle cx="170" cy="20" r="1.2" fill="#fff" class="twinkle"/>
+            <rect x="118" y="50" width="4" height="90" fill="url(#gold)"/>
+            <rect x="60" y="58" width="120" height="4" rx="2" fill="url(#gold)"/>
+            <path d="M60 62 L50 96 H90 Z" fill="url(#gold)" opacity=".8"/>
+            <path d="M180 62 L170 96 H210 Z" fill="url(#gold)" opacity=".8"/>
+            <rect y="132" width="240" height="48" fill="url(#sand)"/>
+            <path d="M0 150 Q60 140 120 150 T240 150" stroke="#8a6212" stroke-width="2" fill="none" stroke-dasharray="6 6" class="drift"/>
+          </svg>
+          <button class="tg" type="button" onclick="this.closest('figure').classList.toggle('night')">Siang / Malam</button>
+          <button class="hs" type="button" style="left:50%;top:33%" onclick="this.classList.toggle('open')">+<span class="tip">Timbangan: keseimbangan antara musyawarah dan konflik politik.</span></button>
+          <button class="hs" type="button" style="left:75%;top:83%" onclick="this.classList.toggle('open')">+<span class="tip">Garis putus: transisi menuju Dinasti Umayyah.</span></button>
+          <figcaption>Timbangan dan jalan menuju Damaskus (ilustrasi sederhana)</figcaption>
+        </figure>
+        <div class="text">
+          <p class="date">632–661 M</p>
+          <h2>Warisan Khulafaur Rasyidin</h2>
+          <div class="acad"><p>Periode Khulafaur Rasyidin sering dipandang sebagai model kepemimpinan awal dalam Islam, karena dibangun di atas musyawarah dan keteladanan. Namun, kajian modern juga menyoroti ketegangan politik yang muncul sejak akhir masa Utsman dan memengaruhi pembentukan kekuasaan berikutnya.</p><p>Dengan berakhirnya masa Ali, kekuasaan berpindah ke Muawiyah bin Abi Sufyan dan membuka babak Dinasti Umayyah. Transisi ini penting dipahami karena menandai perubahan dari pemilihan melalui musyawarah ke sistem kekuasaan yang lebih bersifat turun-temurun.</p></div>
+          <p>Empat khalifah ini sangat dihormati karena dekat dengan Nabi dan berusaha memimpin dengan adil. Mereka membangun administrasi, memperluas wilayah, dan menjaga Al-Qur’an. Namun, perbedaan pendapat dan konflik juga muncul di masa mereka. Setelah Ali wafat, kepemimpinan berpindah kepada Muawiyah dan sistem pemerintahan berubah. Karena itu, periode ini dipelajari sebagai contoh sekaligus pelajaran dari perpecahan.</p>
+          <div class="points">
+            <h3>Poin penting</h3>
+            <ul><li>Empat khalifah dikenal sebagai Khulafaur Rasyidin.</li><li>Setelah Ali, kepemimpinan berpindah ke Muawiyah dan memasuki masa Umayyah.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman 6: soal HOTS dan sumber -->
+    <section class="page" id="p6">
+      <h2>Soal HOTS Khulafaur Rasyidin</h2>
+      <p>Jawab sepuluh soal berikut. Soal ini menguji kemampuan menganalisis, mengevaluasi, dan menghubungkan peristiwa. Jawaban langsung diperiksa setelah Anda memilih.</p>
+      <div id="quiz"></div>
+      <p class="score" id="score">Skor: 0 dari 10</p>
+      <button class="btn ghost" id="reset" type="button">Ulangi kuis</button>
+      <h3 style="margin-top:32px">Sumber</h3>
+      <ul class="sources">
+        <li><strong>Muhammad Husain Haekal</strong>, seri tentang khalifah, termasuk <em>Abu Bakar Ash-Shiddiq</em>, <em>Umar bin Khattab</em>, <em>Utsman bin Affan</em>, dan <em>Ali bin Abi Thalib</em>. Bacaan pendamping yang mudah dipahami.</li>
+        <li><strong>Syaikh Shafiyyurrahman al-Mubarakfuri</strong>, <em>Ar-Rahiqul Makhtum</em> (Sirah Nabawiyah), sebagai rujukan awal tentang wafatnya Nabi dan awal kepemimpinan umat.</li>
+        <li><strong>Jalaluddin as-Suyuti</strong>, <em>Tarikh al-Khulafa’</em>, rujukan khusus tentang para khalifah. Dari pengetahuan saya, belum saya cari lewat pencarian, jadi cek ulang terbitannya sebelum dipakai.</li>
+      </ul>
+      <p>Sebelum digunakan di kelas, periksa kembali tanggal dan urutan peristiwa, terutama Perang Jamal, Shiffin, dan wafatnya Ali, dengan buku ajar yang dipakai sekolah.</p>
+    </section>
+  </main>
+
+  <div class="controls">
+    <div class="row">
+      <button class="btn ghost" id="prev" type="button">← Sebelumnya</button>
+      <span id="pos">1 / 6</span>
+      <button class="btn" id="next" type="button">Berikutnya →</button>
+    </div>
+  </div>
+
+  <script>
+    const pages = [...document.querySelectorAll('.page')];
+    const tabs = [...document.querySelectorAll('nav button')];
+    const seen = new Set([0]);
+    let cur = 0;
+
+    function show(i) {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach((p, k) => p.classList.toggle('on', k === cur));
+      tabs.forEach((t, k) => t.classList.toggle('on', k === cur));
+      seen.add(cur);
+      document.getElementById('pos').textContent = (cur + 1) + ' / ' + pages.length;
+      document.getElementById('prev').disabled = cur === 0;
+      document.getElementById('next').disabled = cur === pages.length - 1;
+      document.getElementById('bar').style.width = (seen.size / pages.length * 100) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    document.getElementById('prev').addEventListener('click', () => show(cur - 1));
+    document.getElementById('next').addEventListener('click', () => show(cur + 1));
+    document.addEventListener('keydown', e => {
+      if (e.target.closest('.q')) return;
+      if (e.key === 'ArrowRight') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+    show(0);
+
+    // Kuis
+    // Soal HOTS
+    const HOTS = [
+      { q: 'Mengapa pemilihan Abu Bakar melalui musyawarah dapat dipandang sebagai tradisi penting?', o: ['Karena Nabi menunjuk langsung seluruh khalifah', 'Karena pemilihan dilakukan melalui konsensus, yang menjadi rujukan dalam sejarah politik Islam', 'Karena hanya satu keluarga yang berhak memimpin', 'Karena Abu Bakar dipilih oleh Quraisy di Makkah'], a: 1, e: 'Musyawarah di Saqifah menjadi rujukan bagi pembahasan kepemimpinan dalam sejarah politik Islam.' },
+      { q: 'Perang Riddah dapat dianalisis sebagai...', o: ['Upaya memulihkan kesatuan politik dan keagamaan umat setelah wafatnya Nabi', 'Perang antara Muhajirin dan Anshar', 'Perang melawan Romawi di Syam', 'Upaya memindahkan ibu kota ke Makkah'], a: 0, e: 'Perang Riddah menegaskan otoritas politik dan keagamaan khalifah terhadap kelompok yang menolak zakat.' },
+      { q: 'Perluasan wilayah pada masa Umar didukung oleh...', o: ['Kekuatan laut yang sangat besar', 'Administrasi yang semakin tertata dan kemampuan mengatur wilayah baru', 'Dukungan penuh dari Romawi', 'Kebijakan menutup perdagangan'], a: 1, e: 'Pengaturan wilayah dan pencatatan membantu pemerintahan mengelola daerah yang baru ditaklukkan.' },
+      { q: 'Penetapan kalender Hijriah pada masa Umar penting karena...', o: ['Menghapus perayaan tahun baru', 'Memberi sistem penanggalan resmi yang memudahkan pencatatan peristiwa', 'Menentukan jumlah pasukan', 'Mengganti tahun Masehi'], a: 1, e: 'Dengan penanggalan resmi, peristiwa dapat diurutkan dan dicatat secara konsisten.' },
+      { q: 'Mengapa penyusunan mushaf standar pada masa Utsman dianggap penting?', o: ['Karena tidak ada lagi penghafal Al-Qur’an', 'Karena perbedaan bacaan antarwilayah perlu disatukan agar umat memiliki rujukan yang sama', 'Karena Al-Qur’an baru turun pada masa Utsman', 'Karena hanya Utsman yang boleh membaca Al-Qur’an'], a: 1, e: 'Mushaf standar dibuat untuk menyatukan bacaan di berbagai daerah.' },
+      { q: 'Ketegangan politik pada akhir masa Utsman menunjukkan...', o: ['Keberhasilan sistem musyawarah tanpa konflik', 'Bahwa pengelolaan kekuasaan dan jabatan dapat memicu perselisihan', 'Bahwa Utsman tidak memiliki pendukung', 'Bahwa wilayah Islam menyusut'], a: 1, e: 'Kritik terhadap pengangkatan jabatan menjadi sumber ketegangan yang berujung pada peristiwa pembunuhan.' },
+      { q: 'Peristiwa tahkim setelah Perang Shiffin dapat dibaca sebagai...', o: ['Awal kemenangan mutlak pasukan Ali', 'Titik perbedaan politik yang kelak memunculkan kelompok-kelompok baru dalam Islam', 'Penyerahan kekuasaan kepada Romawi', 'Perjanjian dengan Quraisy di Makkah'], a: 1, e: 'Perbedaan sikap terhadap tahkim memperdalam perpecahan politik di kalangan pasukan Ali.' },
+      { q: 'Mengapa kajian sejarah perlu hati-hati membaca riwayat konflik masa Ali?', o: ['Karena semua riwayat dibuat oleh musuh Islam', 'Karena riwayat sering dibaca dalam kerangka teologis, sehingga perlu dibedakan antara konflik politik dan tafsir keagamaan', 'Karena konflik itu tidak pernah terjadi', 'Karena Ali tidak pernah menjadi khalifah'], a: 1, e: 'Pembedaan antara fakta politik dan penafsiran keagamaan membantu pembacaan sejarah yang proporsional.' },
+      { q: 'Perbedaan utama antara masa Khulafaur Rasyidin dan Dinasti Umayyah adalah...', o: ['Ibu kota Makkah dan Madinah', 'Cara peralihan kekuasaan, dari musyawarah ke sistem yang lebih bersifat turun-temurun', 'Bahasa Al-Qur’an', 'Jumlah sahabat yang masih hidup'], a: 1, e: 'Perubahan cara peralihan kekuasaan menjadi ciri utama transisi ke Umayyah.' },
+      { q: 'Jika seorang guru ingin mengajarkan pelajaran dari masa Khulafaur Rasyidin, aspek mana yang paling tepat?', o: ['Warna bendera pasukan', 'Hubungan antara musyawarah, keteladanan, dan potensi perpecahan dalam kepemimpinan', 'Jenis kuda yang digunakan pasukan', 'Urutan nama suku di Makkah'], a: 1, e: 'Periode ini memperlihatkan nilai musyawarah sekaligus risiko perpecahan ketika kepemimpinan diperebutkan.' }
+    ];
+    HOTS.forEach((s, n) => {
+      const d = document.createElement('div');
+      d.className = 'q';
+      d.dataset.exp = s.e;
+      d.innerHTML = '<p class="lead">' + (n + 1) + '. ' + s.q + '</p>' + s.o.map((t, k) => '<button class="opt" type="button" data-ok="' + (k === s.a ? 1 : 0) + '">' + t + '</button>').join('') + '<p class="fb"></p>';
+      document.getElementById('quiz').appendChild(d);
+    });
+    const qs = [...document.querySelectorAll('.q')];
+    let score = 0;
+    const scoreEl = document.getElementById('score');
+
+    qs.forEach(q => {
+      const fb = q.querySelector('.fb');
+      q.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = btn.dataset.ok === '1';
+        btn.classList.add(ok ? 'ok' : 'bad');
+        q.querySelectorAll('.opt').forEach(x => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('ok');
+        });
+        if (ok) score++;
+        fb.textContent = (ok ? 'Benar. ' : 'Belum tepat. ') + q.dataset.exp;
+        fb.className = 'fb ' + (ok ? 'good' : 'bad');
+        scoreEl.textContent = 'Skor: ' + score + ' dari ' + qs.length;
+      }));
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      score = 0;
+      qs.forEach(q => {
+        delete q.dataset.done;
+        q.querySelectorAll('.opt').forEach(x => { x.disabled = false; x.classList.remove('ok', 'bad'); });
+        q.querySelector('.fb').textContent = '';
+        q.querySelector('.fb').className = 'fb';
+      });
+      scoreEl.textContent = 'Skor: 0 dari ' + qs.length;
+    });
+  </script>
+</body>
+</html>
